@@ -9,8 +9,7 @@
 
 Welcome to the **Organization Automation Toolkit** repository ! This project contains a collection of Python-based automation scripts used by the Organization at VIT Bhopal University. It aims to streamline operations such as generating personalized event passes, producing customized certificates, and conducting bulk email campaigns through SMTP and the Gmail API.
 
-> **💡 GitHub "About" Description (Copy & Paste for Repo Settings):**  
-> *A comprehensive Python automation toolkit used by the Organization (VIT Bhopal University) to programmatically generate event passes, produce customized certificates, and streamline bulk email campaigns using the Gmail API & SMTP.*
+
 
 ---
 
