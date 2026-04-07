@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draft to Direction Event</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+        }
+        .email-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+        .banner-section {
+            width: 100%;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 50%, #0e7490 100%);
+            padding: 0;
+            margin: 0;
+        }
+        .banner-section img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+        .content-section {
+            padding: 35px 45px;
+            color: #1e293b;
+            line-height: 1.8;
+        }
+        .greeting {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0891b2;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .club-intro {
+            text-align: center;
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 25px;
+        }
+        .club-intro strong {
+            color: #0891b2;
+            font-weight: 700;
+        }
+        .event-title {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #0e7490 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin: 30px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .subtitle {
+            font-size: 18px;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+            font-weight: 500;
+        }
+        .intro-text {
+            text-align: center;
+            font-size: 16px;
+            color: #334155;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+        .poster-section {
+            text-align: center;
+            margin: 35px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            border-radius: 12px;
+        }
+        .poster-section img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(8, 145, 178, 0.2);
+        }
+        .section-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0e7490;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            border-left: 5px solid #06b6d4;
+            padding-left: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .feature-item {
+            margin: 18px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+            border-left: 4px solid #06b6d4;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.1);
+        }
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0e7490;
+            margin-bottom: 10px;
+        }
+        .event-details {
+            background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);
+            padding: 28px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 2px solid #fdba74;
+            box-shadow: 0 4px 12px rgba(253, 186, 116, 0.2);
+        }
+        .detail-item {
+            margin: 12px 0;
+            font-size: 17px;
+            color: #1e293b;
+        }
+        .detail-item strong {
+            color: #92400e;
+            font-weight: 700;
+        }
+        .registration-button {
+            text-align: center;
+            margin: 35px 0;
+        }
+        .registration-button a {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 50%, #0e7490 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 800;
+            border-radius: 35px;
+            box-shadow: 0 6px 20px rgba(8, 145, 178, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+        .registration-button a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(8, 145, 178, 0.5);
+        }
+        .contact-section {
+            background-color: #f8fafc;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 1px solid #e2e8f0;
+        }
+        .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0e7490;
+            margin-bottom: 12px;
+        }
+        .contact-item {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #334155;
+        }
+        .social-links {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 12px;
+            color: #0891b2;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .social-links a img {
+            width: 28px;
+            height: 28px;
+            vertical-align: middle;
+            margin: 0 6px;
+            transition: transform 0.3s ease;
+        }
+        .social-links a:hover img {
+            transform: scale(1.15);
+        }
+        .social-links a:hover {
+            color: #06b6d4;
+        }
+        .footer {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #06b6d4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer a:hover {
+            color: #22d3ee;
+        }
+        .highlight {
+            color: #0891b2;
+            font-weight: 700;
+        }
+
+        /* Mobile Responsiveness */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+            
+            .content-section {
+                padding: 20px 15px !important;
+            }
+            
+            .greeting {
+                font-size: 20px !important;
+            }
+            
+            .event-title {
+                font-size: 32px !important;
+                letter-spacing: 1px !important;
+                line-height: 1.1 !important;
+            }
+            
+            .subtitle {
+                font-size: 16px !important;
+            }
+            
+            .intro-text {
+                font-size: 15px !important;
+            }
+            
+            .poster-section {
+                margin: 25px -15px !important;
+                padding: 15px !important;
+                border-radius: 0 !important;
+            }
+            
+            .poster-section img {
+                width: 100% !important;
+                max-width: 100% !important;
+                border-radius: 6px !important;
+            }
+            
+            .section-header {
+                font-size: 20px !important;
+                padding-left: 12px !important;
+            }
+            
+            .feature-item {
+                padding: 15px !important;
+                margin: 15px 0 !important;
+            }
+            
+            .feature-title {
+                font-size: 18px !important;
+            }
+            
+            .event-details {
+                padding: 20px !important;
+                margin: 20px 0 !important;
+            }
+            
+            .detail-item {
+                font-size: 15px !important;
+            }
+            
+            .registration-button {
+                margin: 25px 0 !important;
+            }
+            
+            .registration-button a {
+                padding: 15px 30px !important;
+                font-size: 18px !important;
+            }
+            
+            .contact-section {
+                padding: 18px !important;
+            }
+            
+            .social-links a img {
+                width: 26px !important;
+                height: 26px !important;
+            }
+            
+            .footer {
+                padding: 20px 15px !important;
+                font-size: 13px !important;
+            }
+        }
+        
+        /* Extra small devices */
+        @media only screen and (max-width: 400px) {
+            .event-title {
+                font-size: 28px !important;
+            }
+            
+            .content-section {
+                padding: 15px 10px !important;
+            }
+            
+            .poster-section {
+                margin: 20px -10px !important;
+                padding: 10px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Banner Section -->
+        <div class="banner-section">
+            <img src="https://i.ibb.co/XBk14bL/Event-Banner.png" 
+                 alt="Draft to Direction Banner" 
+                 style="width:100%;display:block;height:auto;" />
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-section">
+            <div class="greeting">Attention Tech Enthusiasts!</div>
+            
+            <p class="club-intro">The <strong>LINPACK Club</strong> is pleased to present</p>
+            
+            <div class="event-title">Draft to Direction</div>
+            <div class="subtitle">From What You Write to Where You Go<br>A LaTeX × Cloud Career Journey</div>
+            
+            <p class="intro-text">In today's fast-evolving tech landscape, many students find themselves uncertain about where to begin—whether to focus on <strong>DSA, Artificial Intelligence, or Cloud Computing</strong>, and how these choices shape real-world careers. <span class="highlight">DRAFT TO DIRECTION</span> is designed to bridge this gap by offering clarity through hands-on learning and real career experiences.</p>
+
+            <!-- Event Poster -->
+            <div class="poster-section">
+                <img src="https://i.ibb.co/MxK8Z8VP/Event-Poster.png" 
+                     alt="Draft to Direction Event Poster" 
+                     style="width:100%;max-width:600px;height:auto;border-radius:10px;box-shadow:0 8px 25px rgba(8, 145, 178, 0.2);" />
+            </div>
+
+            <!-- What the Session Offers -->
+            <div class="section-header">What the Session Offers</div>
+            
+            <div class="feature-item">
+                <div class="feature-title">📘 LaTeX Interactive Session</div>
+                <p>A practical LaTeX workshop where participants build research papers, presentations, or CVs on <strong>Overleaf</strong>—leveraging AI for smart content generation, formatting support, and productivity boost.</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-title">☁️ Cloud Career Journey Talk</div>
+                <p>This session highlights a real student's transition from DSA to Cloud, covering <strong>certification pathways, placement insights, common pitfalls, lessons learned</strong>, and a clear roadmap for students aspiring to build a career in cloud computing.</p>
+            </div>
+
+            <!-- Event Details -->
+            <div class="section-header">Event Details</div>
+            <div class="event-details">
+                <div class="detail-item"><strong>📅 Date:</strong> 30th December 2025</div>
+                <div class="detail-item"><strong>⏰ Time:</strong> 12:00 PM – 1:30 PM</div>
+                <div class="detail-item"><strong>💻 Mode:</strong> Online</div>
+                <div class="detail-item"><strong>📌 Last Date to Register:</strong> 29 December 2025 (9:00 PM)</div>
+                <div class="detail-item" style="margin-top: 15px;">
+                    The session is open to students of <strong>all branches and academic years</strong>, will be conducted <span class="highlight">free of cost</span>, and all registered participants will receive <strong>e-certificates</strong>.
+                </div>
+            </div>
+
+            <!-- Registration Button -->
+            <div class="registration-button">
+                <a href="https://forms.gle/No1xs4GJGt5EWcMQ7" target="_blank">📝 REGISTER NOW</a>
+            </div>
+
+            <p style="text-align: center; color: #666; font-size: 14px;">
+                🔗 The joining link will be shared in the <strong>"Whatsapp Group"</strong> with registered participants after the submission of their form.
+            </p>
+
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <div class="contact-title">Faculty Coordinator:</div>
+                <div class="contact-item"><b>Dr. Benevatho A. Jaison</b></div>
+                
+                <div class="contact-title" style="margin-top: 15px;">Student Coordinators:</div>
+                <div class="contact-item"><b>Amit Bankey – +91 93038 67773 (President)</b></div>
+                <div class="contact-item"><b>Aastha Patel – +91 78620 33991 (Vice President)</b></div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="section-header">📲 Stay Connected with LINPACK Club:</div>
+            <div class="social-links">
+                <!-- LinkedIn Icon -->
+                <a href="https://www.linkedin.com/company/linpack-club-vit-bhopal-university/" target="_blank" title="LinkedIn">
+                    <img src="https://i.ibb.co/s916fGbC/linkedin.png" alt="LinkedIn" style="width:28px;height:28px;vertical-align:middle;" />
+                </a>
+                
+                <!-- Instagram Icon -->
+                <a href="https://www.instagram.com/linpackclub.vitb/" target="_blank" title="Instagram">
+                    <img src="https://i.ibb.co/9mCSzDT1/insta.png" alt="Instagram" style="width:28px;height:28px;vertical-align:middle;" />
+                </a>
+                
+                <!-- Website Link -->
+                <span style="margin-left:15px;">
+                    <a href="https://linpack.vercel.app/" target="_blank" style="color:#0891b2;text-decoration:none;font-weight:600;">🌐 Website</a>
+                </span>
+            </div>
+
+            <p style="margin-top: 30px;text-align:center;color:#334155;">We look forward to your enthusiastic participation.</p>
+            <p style="text-align:center;">For any queries, please feel free to contact: <a href="mailto:linpack@vitbhopal.ac.in" style="color: #0891b2;font-weight:600;text-decoration:none;">linpack@vitbhopal.ac.in</a></p>
+            
+            <p style="margin-top: 25px;text-align:center;"><strong style="color:#0e7490;">Warm regards,</strong><br>
+            <strong>Team LINPACK Club</strong><br>
+            VIT Bhopal University</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 LINPACK Club, VIT Bhopal University. All rights reserved.</p>
+            <p><a href="https://linpack.vercel.app/">www.linpack.vercel.app</a></p>
+        </div>
+    </div>
+</body>
+</html>
