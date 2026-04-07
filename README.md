@@ -5,9 +5,12 @@
   <img src="https://img.shields.io/badge/Pillow-yellow?style=for-the-badge&logo=python&logoColor=black" alt="Pillow Badge"/>
 </div>
 
-# 🚀 Linpack Club Automation Toolkit
+# 🚀 Organization Automation Toolkit
 
-Welcome to the **Linpack Club Automation Toolkit** repository ! This project contains a collection of Python-based automation scripts used by the Linpack Club at VIT Bhopal University. It aims to streamline operations such as generating personalized event passes, producing customized certificates, and conducting bulk email campaigns through SMTP and the Gmail API.
+Welcome to the **Organization Automation Toolkit** repository ! This project contains a collection of Python-based automation scripts used by the Organization at VIT Bhopal University. It aims to streamline operations such as generating personalized event passes, producing customized certificates, and conducting bulk email campaigns through SMTP and the Gmail API.
+
+> **💡 GitHub "About" Description (Copy & Paste for Repo Settings):**  
+> *A comprehensive Python automation toolkit used by the Organization (VIT Bhopal University) to programmatically generate event passes, produce customized certificates, and streamline bulk email campaigns using the Gmail API & SMTP.*
 
 ---
 
@@ -85,7 +88,7 @@ If you wish to send emails using standard Google SMTP (App Passwords):
   ```
 
 ### 3. API Driven Operations (Event Details & Specific Team Dispatch)
-Whenever you want to utilize the OAuth 2.0 framework representing the Linpack Club interface (`latent.py`, `send_email.py`, etc.):
+Whenever you want to utilize the OAuth 2.0 framework representing the Organization interface (`latent.py`, `send_email.py`, etc.):
 - Ensure `credentials.json` lies faithfully within the directory.
 - For first-time execution, logging via a browser popup acts iteratively to generate `token.json`.
 - Execute the script according to the event: 
@@ -103,5 +106,5 @@ Whenever you want to utilize the OAuth 2.0 framework representing the Linpack Cl
 <hr>
 
 <p align="center">
-  Built passionately for the <strong>Linpack Club | VIT Bhopal University</strong>. Let's Automate! 🌐 
+  Built passionately for the <strong>Organization | VIT Bhopal University</strong>. Let's Automate! 🌐 
 </p>
